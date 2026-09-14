@@ -55,7 +55,7 @@ When you catch it:
 3. If it doesn't → ask: "If we only had our fundamentals to work from, would we still arrive at this?"
 4. The explorer may still choose the conventional approach — that's valid. But record that the choice was made consciously, not by default
 
-This isn't about rejecting analogy — it's about making sure it's a *deliberate* choice rather than an unexamined default. For deep or contentious cases, use dialectic stress-testing — read the relevant Socrates protocol file and execute it inline (see Setup in the main discovery skill for paths).
+This isn't about rejecting analogy — it's about making sure it's a *deliberate* choice rather than an unexamined default. For deep or contentious cases, use dialectic stress-testing — read the relevant Socrates protocol file and apply it inline (see Setup in the main discovery skill; the protocols must be installed locally).
 
 ## Assumption Hunting
 

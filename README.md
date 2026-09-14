@@ -20,7 +20,7 @@ The discovery skill turns the AI into a **Facilitator** for structured thinking 
 - **Assumption hunting** — actively surfaces unstated assumptions and tracks their impact
 - **Contradiction detection** — flags conflicts between decisions in real time
 - **Simplified Technical English**: every message and every note entry follows ASD-STE100 style, adapted to the session language when the session is not in English
-- **Socrates integration** — dialectic stress-testing for deep or contentious decompositions (optional, via [zetaminusone/socrates](https://github.com/ZetaMinusOne/socrates))
+- **Socrates integration** — dialectic stress-testing for deep or contentious decompositions. Optional, and read from a local install only. Add it with `npx skills add ZetaMinusOne/socrates`. The skill never downloads protocol files at runtime.
 
 ### Modes (presence × depth)
 
