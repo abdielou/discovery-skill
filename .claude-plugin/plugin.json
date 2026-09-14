@@ -1,13 +1,9 @@
 {
   "name": "discovery",
   "description": "Guided discovery sessions with structured facilitation, first-principles decomposition, and persistent notes.",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "author": {
     "name": "abdielou"
   },
-  "repository": "https://github.com/abdielou/discovery-skill",
-  "commands": [
-    "./skills/discovery/discovery.md",
-    "./skills/discovery/compact-notes.md"
-  ]
+  "repository": "https://github.com/abdielou/discovery-skill"
 }
