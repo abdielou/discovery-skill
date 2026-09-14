@@ -1,8 +1,10 @@
 # Discovery Skill
 
+[![skills.sh](https://skills.sh/b/abdielou/discovery-skill)](https://skills.sh/abdielou/discovery-skill)
+
 A structured facilitation skill that guides discovery sessions with first-principles decomposition, persistent notes, and background expert agents.
 
-Compatible with **Claude Code** and **OpenCode**.
+Works with **Claude Code**, **OpenCode**, **Codex**, **Cursor**, and any other agent the [`skills` CLI](https://github.com/vercel-labs/skills) supports.
 
 ## What it does
 
@@ -35,34 +37,27 @@ A discovery typically **starts solo and transitions to facilitated** when you jo
 
 ## Installation
 
-### Claude Code
+### Any agent (recommended)
 
-**Plugin Marketplace (recommended):**
+The [`skills` CLI](https://github.com/vercel-labs/skills) installs to Claude Code, OpenCode, Codex, Cursor, and 75 more agents:
+
+```bash
+npx skills add abdielou/discovery-skill
+```
+
+Install one skill only, or target one agent:
+
+```bash
+npx skills add abdielou/discovery-skill --skill discovery
+npx skills add abdielou/discovery-skill -a claude-code -g
+```
+
+### Claude Code plugin
 
 ```
 /plugin marketplace add abdielou/discovery-skill
 /plugin install discovery@abdielou-discovery-skill
 ```
-
-**Manual:**
-
-```bash
-git clone https://github.com/abdielou/discovery-skill.git ~/.claude/skills/discovery-skill
-```
-
-### OpenCode
-
-Copy or clone this repository into your OpenCode skills directory:
-
-```bash
-# macOS/Linux
-git clone https://github.com/abdielou/discovery-skill.git ~/.agents/skills/discovery-skill
-
-# Windows
-git clone https://github.com/abdielou/discovery-skill.git %USERPROFILE%\.agents\skills\discovery-skill
-```
-
-Or place it in the project-level skills directory if your OpenCode setup supports it.
 
 ### Local development
 
@@ -95,7 +90,7 @@ The `solo` keyword (or `--solo` flag) starts a step-zero pass; without it, disco
 /discovery billing-api            # reads existing notes and picks up where you left off
 ```
 
-### OpenCode
+### OpenCode and other agents
 
 The skill activates automatically when you use phrases like:
 - "discovery session"
@@ -138,55 +133,40 @@ All decisions, assumptions, and context are captured in `.planning/discovery/{to
 
 ## Repository structure
 
-### OpenCode layout
-
 ```
 discovery-skill/
-├── SKILL.md                          # Main skill definition
-├── references/
-│   ├── notes-format.md              # Notes file structure and bucket definitions
-│   ├── facilitation-playbook.md     # Facilitation techniques
-│   ├── agent-orchestration.md       # Background agent patterns
-│   └── compact-notes.md             # Note compaction instructions
+├── skills/
+│   ├── discovery/
+│   │   └── SKILL.md                 # Main skill definition
+│   ├── compact-notes/
+│   │   └── SKILL.md                 # Note compaction instructions
+│   └── _shared/
+│       ├── notes-format.md          # Notes file structure and bucket definitions
+│       ├── facilitation-playbook.md # Facilitation techniques
+│       └── agent-orchestration.md   # Background agent patterns
 ├── .claude-plugin/                   # Claude Code plugin metadata
 │   ├── plugin.json
 │   └── marketplace.json
-├── skills/                           # Claude Code skill files
-│   ├── discovery/
-│   │   ├── discovery.md
-│   │   └── compact-notes.md
-│   └── _shared/
-│       ├── notes-format.md
-│       ├── facilitation-playbook.md
-│       └── agent-orchestration.md
 ├── .gitignore
 └── README.md
 ```
 
+One layout serves every agent. Claude Code discovers `skills/*/SKILL.md` automatically as a plugin. The `skills` CLI reads the same convention and installs to the other agents.
+
 ## Development
 
-This skill is maintained in **two parallel layouts** — one for Claude Code, one for OpenCode — that share the same content. Two conventions keep them consistent:
+**Add a skill:** create `skills/<name>/SKILL.md` with `name` and `description` frontmatter. Put shared reference files in `skills/_shared/` and link to them as `../_shared/<file>.md`. A directory without a `SKILL.md` is not published as a skill.
 
-**1. Mirror every content edit across both layouts.** Each file has a counterpart that must be kept in sync:
-
-| Claude Code | OpenCode |
-|---|---|
-| `skills/discovery/discovery.md` | `SKILL.md` |
-| `skills/_shared/notes-format.md` | `references/notes-format.md` |
-| `skills/_shared/facilitation-playbook.md` | `references/facilitation-playbook.md` |
-| `skills/_shared/agent-orchestration.md` | `references/agent-orchestration.md` |
-| `skills/discovery/compact-notes.md` | `references/compact-notes.md` |
-
-The two copies differ only in expected ways — frontmatter, internal paths (`../_shared/` vs `references/`), the `Argument`/`Topic` heading, and the OpenCode compaction section. Everything else should match. To check before committing:
-
-```bash
-diff <(sed 's|\.\./_shared/|references/|g; s/main discovery skill/main SKILL.md/g' skills/discovery/discovery.md) SKILL.md
-```
-
-**2. Bump the version in both manifests.** The version lives in two files that must stay in sync:
+**Bump the version in both manifests.** The version lives in two files that must stay in sync:
 
 - `.claude-plugin/plugin.json`
 - `.claude-plugin/marketplace.json`
+
+**Verify what gets published** before you push:
+
+```bash
+npx skills add ./ --list
+```
 
 ## License
 

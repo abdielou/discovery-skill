@@ -1,17 +1,20 @@
+---
+name: compact-notes
+description: Compact discovery notes into multiple well-organized files for better retrieval and reduced context. Use when notes grow large, or when the user says "compact notes", "organize notes", "split notes", or invokes /compact-notes.
+---
+
 # Compact Discovery Notes
 
 Compact a discovery session's notes file into multiple well-organized files. Compaction is **lossless** — every fact, rule, decision, assumption, fundamental, constraint, question, parking lot item, contradiction, expert entry, and reference must be preserved exactly. Nothing is summarized away or dropped.
 
-## Argument
+## Topic
 
-$ARGUMENTS
-
-Use the argument as the topic name. If no argument is provided, look for the most recent notes file under `.planning/discovery/` or ask the user which topic to compact.
+The user provides the topic name in their message. If no topic is clear, look for the most recent notes file under `.planning/discovery/` or ask the user which topic to compact.
 
 ## Setup
 
 Read the notes format reference before starting:
-- `references/notes-format.md` — notes file structure, bucket definitions, compacted format spec
+- `../_shared/notes-format.md` — notes file structure, bucket definitions, compacted format spec
 
 ## Why Compact
 
@@ -59,7 +62,7 @@ Items are organized by **topic tag** — the `[tag]` labels already on every ite
 │   ├── {tag2}.md             ← All items tagged [tag2]
 │   └── ...
 ├── experts.md                ← Expert Agents registry (if any E# entries exist)
-├── references.md             ← Context & References (if non-empty)
+├── references.md             ← Context & References section (if non-empty)
 └── checkpoint-archive.md     ← All archived checkpoints (if any exist)
 ```
 
