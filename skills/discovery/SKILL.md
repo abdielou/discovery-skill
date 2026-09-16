@@ -1,6 +1,6 @@
 ---
 name: discovery
-description: Guided Discovery Session. Use when user says "discovery session", "let's explore", "facilitated discussion", "help me think through", or invokes /discovery.
+description: Guided Discovery Session. Use when user says "discovery session", "let's explore", "facilitated discussion", "help me think through", or invokes /discovery. Also use when the user asks for the ADR or the acceptance criteria of a discovery topic.
 ---
 
 # Guided Discovery Session
@@ -234,14 +234,35 @@ If continuing a previous session:
    - **If not compacted:** Read the full notes file as before.
 3. Summarize: design intent, open questions, recent decisions, parking lot items, assumptions to verify
 4. **If the file is a solo pre-read** (Status `Solo pre-read — awaiting human`, or a terminal Checkpoint with a ranked "Decisions needed" list): the human's arrival *is* the solo→facilitated transition. Present the executive summary, then follow **Solo Discovery → Transition to facilitated** — confirm the depth recommendation and work the ranked list. A solo-populated file is resumable exactly like any other paused session.
-5. Ask the explorer where they want to pick up
+5. **If the Status is `Complete`:** the session reopens. Set the Status to `In progress`. Find the deliverable files: next to the notes file, or at the paths in the `## Deliverables:` header line. For each file that exists, set its `## Status:` line to `Stale (rewrite at wrap-up)`. Change nothing else in them. Do not use the deliverables as input for the session. They hold nothing that the notes file does not hold.
+6. Ask the explorer where they want to pick up
 
 ## Session Wrap-Up
 
 When the explorer signals they're done:
-1. Write a final checkpoint summary
-2. Surface unresolved items: open questions, unverified assumptions, tentative decisions
-3. Ask: "Anything we should capture before we close?"
-4. Update status to "Complete" or "Paused — pick up at [topic]"
+1. Surface unresolved items: open questions, unverified assumptions, tentative decisions, provisional decisions
+2. Ask: "Anything we should capture before we close?" Record the answers in the notes file.
+3. Write the final checkpoint summary
+4. Update status to `Complete` or `Paused at {topic}`. If the explorer did not say which one, ask.
+5. If the status is `Complete`, ask: "Do you want the ADR, the acceptance criteria, both, or neither?" Write the files the explorer asks for (see Session Deliverables). If the status is `Paused at {topic}`, do not ask and write no deliverables.
 
 The notes file is the contract. Keep it current. Everything else is conversation.
+
+## Session Deliverables
+
+A session that ends with Status `Complete` can write two files. Both are optional:
+- `{topic}-adr.md`: one Architecture Decision Record (ADR) for the topic
+- `{topic}-acceptance.md`: acceptance criteria as Given/When/Then scenarios
+
+Ask the explorer at wrap-up which ones to write. If the project instructions (for example `CLAUDE.md`) say which deliverables to write, follow them and do not ask.
+
+See `../_shared/notes-format.md` → "Session Deliverables" for the templates, the derivation rules, and the location rules.
+
+**Location.** The default location is next to the notes file, in `.planning/discovery/{topic}/`. The explorer can name another directory or file path for either file, at any point in the session. Project instructions (for example `CLAUDE.md`) can also name a default location. Precedence: the explorer's instruction, then the project instructions, then the default. Record every non-default path in the notes header line `## Deliverables:` as soon as you know it. When the target directory already holds ADRs or feature files, follow their file naming, numbering, and title format.
+
+Rules:
+- **The notes file stays the source of truth.** Both files derive from it and cite item IDs. They hold no decision, assumption, or question that the notes file does not hold. If a deliverable exposes a gap, record a `Q#` in the notes file first. Add one sentence about it to the final checkpoint. Then write the deliverable around the gap, and tell the explorer.
+- **Write each requested file in full at every `Complete` wrap-up.** They are derived artifacts, not hand-written documents. Overwrite the old versions. Do not patch them.
+- **Early request.** When the explorer says "write the ADR" or "write the acceptance criteria" before the session is complete, write the requested file at once. Set the ADR Status to `Proposed (session in progress)`. Rewrite the file at wrap-up.
+- **Solo presence writes no deliverables.** The solo pass ends at the pre-read.
+- Write both files in ASD-STE100, like the notes file.

@@ -17,6 +17,7 @@ The discovery skill turns the AI into a **Facilitator** for structured thinking 
 - **Seven-bucket notes system** — Fundamentals, Decisions, Assumptions, Constraints, Open Questions, Parking Lot, Contradictions
 - **Background expert agents** — spawns domain experts (Schema, API, Security, UX, etc.) for async review without blocking conversation
 - **Session continuity** — persistent notes file enables pause/resume across sessions
+- **Session deliverables**: a completed session offers an ADR and Gherkin acceptance criteria next to the notes, both derived from the recorded decisions
 - **Assumption hunting** — actively surfaces unstated assumptions and tracks their impact
 - **Contradiction detection** — flags conflicts between decisions in real time
 - **Simplified Technical English**: every message and every note entry follows ASD-STE100 style, adapted to the session language when the session is not in English
@@ -128,8 +129,11 @@ Compact the notes for billing-api discovery
 4. **Expert reviews** — background agents audit decisions without blocking
 5. **Checkpoint synthesis** — periodic narrative summaries catch drift and misunderstandings
 6. **Wrap-up** — surfaces unresolved items and produces a complete handoff artifact
+7. **Deliverables**: at the close of a completed session, the facilitator offers an ADR and Given/When/Then acceptance criteria
 
 All decisions, assumptions, and context are captured in `.planning/discovery/{topic}/{topic}-notes.md` — the single source of truth for the session.
+
+A completed session can also write two derived files in the same directory. Both are optional. The facilitator asks which ones you want at wrap-up. `{topic}-adr.md` holds one Architecture Decision Record for the topic. `{topic}-acceptance.md` holds acceptance criteria as Gherkin scenarios, each tagged with the decisions it verifies. Both files cite the notes and never add a decision. Ask for them before the end with "write the ADR" or "write the acceptance criteria". Name another location in the session, or set a default in your project instructions, for example `docs/adr/` for ADRs and `tests/acceptance/` for `.feature` files.
 
 ## Repository structure
 

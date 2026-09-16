@@ -16,6 +16,9 @@
 
 ## Status: In progress | Paused at {topic} | Solo pre-read — awaiting human | Complete
 ## Session: {date}
+## Deliverables: adr={path}, acceptance={path}
+
+(Add the Deliverables line only when a deliverable path differs from the default. See Session Deliverables.)
 
 ---
 
@@ -187,6 +190,122 @@ A solo pass ends by writing its executive summary **inline as the latest Checkpo
 
 The "Decisions needed" list is normally backed by the append-only Open Questions (and unconfirmed Assumptions) recorded during the pass — the summary ranks and frames them for the human, it does not resolve them.
 
+## Session Deliverables
+
+A session that ends with Status `Complete` can write two files next to the notes file. Both are optional. The facilitator asks the explorer at wrap-up which ones to write. Both files derive from the notes file. They cite item IDs. They hold no decision, assumption, or question that the notes file does not hold. A gap is an outcome or a decision that a deliverable cannot state without a fact the notes file does not hold. If a deliverable exposes a gap, add a `Q#` to the notes file first. Tell the explorer.
+
+An **active decision** is a decision that no later decision supersedes. Provisional decisions are active.
+
+Both files are derived artifacts. Rewrite each requested file in full at every `Complete` wrap-up. When a `Complete` session resumes, set the notes Status to `In progress` and set the `## Status:` line of each deliverable to `Stale (rewrite at wrap-up)`.
+
+Write both files in ASD-STE100, like the notes file.
+
+### Location
+
+The default location for both files is next to the notes file, in `.planning/discovery/{topic}/`. Three sources can change it, in this order of precedence:
+1. The explorer names a directory or a file path for either file, at any point in the session.
+2. The project instructions (for example `CLAUDE.md`) name a default location for ADRs or for acceptance tests.
+3. The default applies.
+
+Rules:
+- Record every non-default path in the notes header: `## Deliverables: adr={path}, acceptance={path}`. Write the line as soon as the path is known. Name only the files that differ from the default. Resume, rewrite, and stale marking read this line to find the files.
+- When the explorer names a directory, keep the default file name inside it. When the explorer names a file path, use it as given.
+- When the target directory already holds ADRs or feature files, follow their file naming, numbering, and title format. Keep the template body. For example, `docs/adr/0007-gas-publish.md` with the title `# ADR 0007: Gas publish` when the directory holds `0006-*.md` with that title format.
+- When the acceptance path ends in `.feature`, write the Gherkin block alone, without the Markdown wrapper. Put the Status, Date, and Source lines in a `#` comment block at the top. The `Feature:` line carries the title. Put the **Decisions not covered** list in a `#` comment block at the end.
+
+### ADR (`{topic}-adr.md`)
+
+One Architecture Decision Record for the topic. Write one ADR by default. If the firm decisions form independent groups that a team could reverse separately, write one numbered ADR per group (`ADR-001`, `ADR-002`) in the same file. Each one uses the full structure below.
+
+Derivation rules:
+- **Title**: the topic slug, as in the notes file name, unless the target directory has its own title format (see Location).
+- **Status**: `Accepted` when every cited decision is firm. `Proposed` when any cited decision is tentative, or when the explorer asked for the ADR before the session was complete. Give the reason after `Proposed`, for example `Proposed (D7 is tentative)`. Only the decisions under **Decision** count. Deferred decisions do not change the Status.
+- **Context**: from Design Intent, Scope, Fundamentals, and Constraints. Cite `F#` and `C#`.
+- **Decision**: from the active decisions. Cite each one, for example `(D4)`. Skip superseded decisions. List provisional decisions under **Deferred** with their `Q#`.
+- **Consequences**: from unverified Assumptions, Contradictions with `Resolution: pending`, and open Questions that touch the cited decisions. State what the team accepts and what it must watch. Cite `A#`, `X#`, and `Q#`.
+- **Rejected alternatives**: from the `Rejected:` line of each decision under **Decision**. Take the reason from the `Why:` line. Deferred decisions have no entry here.
+
+Template:
+
+```markdown
+# ADR: {Topic}
+
+## Status: Accepted | Proposed ({reason}) | Stale (rewrite at wrap-up)
+## Date: {date}
+## Source: .planning/discovery/{topic}/{topic}-notes.md
+
+## Context
+
+(One short paragraph. Cite F# and C#.)
+
+## Decision
+
+- Decision statement (D#)
+- Decision statement (D#)
+
+### Deferred
+
+- Decision statement (D#, waits for Q#)
+
+## Consequences
+
+- What the team accepts or must watch (A#, X#, or Q#)
+
+## Rejected alternatives
+
+- Alternative: why it lost (D#)
+```
+
+Omit the **Deferred** heading when no provisional decision exists. Group the bullets under **Decision** by topic tag when that list has more than five bullets. Deferred bullets do not count.
+
+### Acceptance criteria (`{topic}-acceptance.md`)
+
+Gherkin scenarios that a human can verify. Each scenario describes what a user or a system observes. It does not describe implementation.
+
+Derivation rules:
+- Start from Design Intent and the Scope **In** list. Write one or more scenarios for each observable outcome.
+- Add a scenario for each Constraint that a test can observe. A constraint tag on a decision scenario also counts as coverage.
+- Tag each scenario with the decisions and the constraints it depends on: `@D2 @D6 @C1`. A scenario that depends on none has no tag.
+- Write one `Feature` for the topic. Group the scenarios in one `Rule` block per topic tag. Omit a `Rule` block that has no scenario. One `Feature` per file keeps the block valid for Cucumber and similar tools.
+- Skip superseded and provisional decisions. A provisional decision waits for its `Q#`. A Scope **In** item whose decisions are all provisional gets no scenario yet. Its decisions appear under **Decisions not covered**.
+- Write no scenario for a Scope **Out** item.
+- After the scenarios, list every active decision that no scenario tags under **Decisions not covered**. Add every constraint that no scenario tags to the same list. Give a reason for each one. Never drop a decision or a constraint silently.
+
+Template:
+
+````markdown
+# Acceptance Criteria: {Topic}
+
+## Status: Current | Stale (rewrite at wrap-up)
+## Date: {date}
+## Source: .planning/discovery/{topic}/{topic}-notes.md
+
+```gherkin
+Feature: {Topic}
+
+  Rule: {topic-tag}
+
+    @D2 @D6
+    Scenario: {short name}
+      Given {precondition}
+      When {action}
+      Then {observable result}
+      And {observable result}
+
+  Rule: {topic-tag}
+
+    @C1
+    Scenario: {short name}
+      Given {precondition}
+      When {action}
+      Then {observable result}
+```
+
+## Decisions not covered
+
+- **D#**: reason. For example: an internal choice with no observable behavior.
+````
+
 ## Compacted Format
 
 When notes grow large, they can be compacted via `/compact-notes {topic}` into multiple files for better retrieval and reduced context. Compaction is **lossless** — every item is preserved.
@@ -196,6 +315,8 @@ When notes grow large, they can be compacted via `/compact-notes {topic}` into m
 ```
 .planning/discovery/{topic}/
 ├── {topic}-notes.md          ← Index file (Design Intent, Checkpoint, Scope, file map, ID quick reference)
+├── {topic}-adr.md            ← Session deliverable, unchanged by compaction (if it exists)
+├── {topic}-acceptance.md     ← Session deliverable, unchanged by compaction (if it exists)
 ├── fundamentals.md           ← All F# entries (cross-cutting anchors)
 ├── topics/
 │   ├── {tag1}.md             ← All items tagged [tag1], organized by bucket

@@ -34,7 +34,7 @@ No facts or rules may be lost. Compaction may consolidate (merge duplicates, com
 1. **Every item** (F#, D#, A#, C#, Q#, P#, X#, E#) must either appear in an output file or be accounted for in the Consolidation Log with a clear merge target
 2. **All active metadata** (rationale, confidence, status, cross-references, tags, derived-from chains) must be preserved — only metadata made redundant by consolidation (e.g., "impact if wrong" on a validated assumption) may be dropped
 3. **Superseded decisions** are preserved in a `### Superseded` subsection — not deleted, just separated from active decisions
-4. **Design Intent** and **latest Checkpoint** are preserved in the index file
+4. **Design Intent**, **latest Checkpoint**, and the `## Deliverables:` header line (when present) are preserved in the index file
 5. **Checkpoint Archive** entries are all preserved
 6. **Scope** (In/Out) is preserved in the index file
 7. **Context & References** are preserved
@@ -50,12 +50,15 @@ Items are organized by **topic tag** — the `[tag]` labels already on every ite
 - Items with **no tag** go into a `general.md` file
 - **Fundamentals** go into their own `fundamentals.md` file since they are cross-cutting anchors that decisions across all topics reference
 - **Expert Agents** go into their own `experts.md` file since they are a registry, not topic-scoped
+- **Session deliverables** (`{topic}-adr.md`, `{topic}-acceptance.md`, or the paths in the `## Deliverables:` header line) are not notes. Leave them unchanged. List them in the File Map when they exist
 
 ### Output structure
 
 ```
 .planning/discovery/{topic}/
 ├── {topic}-notes.md          ← Rewritten as index (Design Intent, Checkpoint, Scope, file map)
+├── {topic}-adr.md            ← Session deliverable, left unchanged (if it exists)
+├── {topic}-acceptance.md     ← Session deliverable, left unchanged (if it exists)
 ├── fundamentals.md           ← All F# entries with full metadata
 ├── topics/
 │   ├── {tag1}.md             ← All D#, A#, C#, Q#, P#, X# items tagged [tag1]
@@ -164,6 +167,8 @@ Write each file with clear headers and complete content. Use the formats below.
 | `experts.md` | Expert agent registry | {count} |
 | `references.md` | Context & references | — |
 | `checkpoint-archive.md` | Previous checkpoints | {count} |
+| `{topic}-adr.md` | Session deliverable: ADR (unchanged by compaction) | — |
+| `{topic}-acceptance.md` | Session deliverable: acceptance criteria (unchanged by compaction) | — |
 
 ## ID Quick Reference
 
