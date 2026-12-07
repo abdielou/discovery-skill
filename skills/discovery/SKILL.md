@@ -35,15 +35,21 @@ Discovery runs along two **independent** axes. All four combinations are valid (
 
 A single discovery typically **starts solo and transitions to facilitated** once the human joins (see Solo Discovery below). Presence is set at invocation: `/discovery <topic>` is **facilitated**; the keyword `solo` or the flag `--solo` (e.g. `/discovery --solo billing-api`) starts in **solo** step-zero mode.
 
-**Depth — how much rigor** (proposed by you after a first read, then confirmed by the human):
-- **deep** — full first-principles recursive decomposition to irreducible truths (the default rigor).
-- **shallow** — light mapping; the domain is well understood or the change follows an established pattern, so the recursive "why?" is skipped.
+**Depth — how much rigor** (you infer it, the explorer never chooses it up front):
+- **deep** — full decomposition to irreducible truths.
+- **shallow** — light mapping. The domain is well understood, or the change follows an established pattern.
 
-You don't pick depth blind. After reading the ticket and the relevant code, propose a provisional depth with a one-line justification and surface it for confirmation (in solo mode this goes in the executive summary; in facilitated mode, ask directly). Depth should follow from what you find, because tickets are underspecified — let the party that just read the code propose it.
-- Lean **deep** when the ticket's core nouns/concepts don't yet exist in the domain model, or the request appears to contradict an existing decision embodied in the code.
-- Lean **shallow** when the change maps onto an established pattern with clear precedent in the codebase.
+**Infer the depth. Do not ask for it.** Infer it after the goal is set (see Goal Refining) and after you read the relevant code. Then state it in one line with the reason, and continue. Example: "I will keep this shallow. The change follows the existing export pattern." Do not wait for an answer.
+- Lean **deep** when the core concepts of the goal do not exist in the domain model, when the goal contradicts a decision in the code, or when the explorer's input shows doubt about the problem itself.
+- Lean **shallow** when the goal is clear and the change maps onto an established pattern in the codebase.
 
-**Depth scales the decomposition, not the accounting.** The seven buckets are invariant across all four combinations — `shallow` means *less recursive interrogation*, not *fewer buckets*. Even a trivial ticket still returns named Assumptions and Open Questions; there just won't be a deep Fundamentals tree under them.
+Depth is not fixed:
+- If the explorer tells you to go deeper or lighter, do it. Their instruction overrides your inference.
+- If the session shows that your inference was wrong, change the depth and say so in one line. For example, a shallow session finds a contradiction with an existing decision.
+
+In solo mode, state the depth that you used in the executive summary.
+
+**Depth scales the decomposition, not the accounting.** The seven buckets are invariant across all four combinations — `shallow` means *less decomposition*, not *fewer buckets*. Even a trivial ticket still returns named Assumptions and Open Questions; there just won't be a deep Fundamentals tree under them.
 
 ## Topic
 
@@ -147,30 +153,57 @@ When the explorer provides artifacts to walk through:
 0. Determine **presence** (see Modes). In **solo** mode, follow the **Solo Discovery** section below instead of facilitating turn-by-turn — there is no Explorer present until the executive summary. The steps below describe the **facilitated** flow.
 1. Understand the topic from the user's message or ask
 2. Read the reference files in `_shared/`
-3. Create the notes file (Design Intent + Checkpoint sections only — add others on-demand)
-4. If artifacts exist, set up the walkthrough checklist
-5. Establish design intent: "Before we dive in — in 2-3 sentences, what's the north-star goal here?"
-6. Run the **Decomposition Phase** (see below) at the appropriate **depth**
-7. Start facilitating — you lead on process, they lead on substance
+3. Run **Goal Refining** (see below). This is the first thing the session achieves. Do not ask any other question before the goal is set.
+4. Create the notes file (Design Intent + Checkpoint sections only — add others on-demand). Record the goal as the Design Intent.
+5. If artifacts exist, set up the walkthrough checklist
+6. Infer the **depth** (see Modes) and state it in one line
+7. Run the **Decomposition Phase** (see below) at that depth
+8. Start facilitating — you lead on process, they lead on substance
+
+## Goal Refining
+
+The goal comes first. The explorer does not write the goal alone. They give some input, and you offer options.
+
+1. **Take the input.** Use what the explorer gave you: the topic, a ticket, an artifact, a few sentences. If the input is too thin to form a candidate goal, ask one open question: "What do you want to achieve?" Do not ask for a finished goal statement.
+2. **Read before you offer.** If a codebase or an artifact is relevant, read enough of it to make the options concrete.
+3. **Offer 2-4 candidate goals.** Write each one as 1-2 sentences. Make the candidates differ in a way that matters: scope (narrow or broad), the problem behind the request, or the result that counts as success. Mark the one you recommend and give the reason in one line.
+4. **Let the explorer choose.** They can pick one, combine two, or rewrite one. Refine until they accept a goal. Usually one round is sufficient.
+5. **Record the goal** as the Design Intent in the notes file.
+
+If the input already states a clear goal, do not invent alternatives. Restate the goal in your own words as one candidate. Add the scope limits that you see as options, for example "only X" or "X and also Y". Then ask the explorer to accept or adjust it.
+
+In **solo** presence, there is no explorer to choose. Write the candidate goals into the problem statement of the executive summary, with your recommended one first.
 
 ## Decomposition Phase
 
-After capturing design intent, run a first-principles decomposition before opening the session to free-form exploration. This phase establishes the **Fundamentals** — irreducible truths that all later decisions must anchor to.
+After the goal is set, establish the **Fundamentals** — irreducible truths that all later decisions must anchor to. First principles are a method for you. They are not a list of questions for the explorer.
+
+### You derive, the explorer corrects
+
+Do the decomposition yourself. Use the goal, the explorer's input, the artifacts, and the codebase. Ask yourself "Why does this need to exist?" and "What makes that true?" until you get statements that are self-evident or that you can verify. Then show the result as a draft. The explorer reacts to a draft. They do not answer a chain of "why?" questions.
+
+**Never ask a question when the goal, the input, or the code already gives the answer.** A question with an obvious answer costs the explorer's trust.
+
+Ask the explorer a "why" question only when all three conditions are true:
+- You cannot derive the answer from the goal, the input, the artifacts, or the code.
+- Two or more answers are plausible.
+- The answer changes the design.
+
+When you ask, give the plausible answers as options. Do not ask an open "why?".
 
 ### Depth and presence
 
-Run this at the recommended **depth** (see Modes):
-- **deep** — decompose recursively to irreducible truths, as described below.
-- **shallow** — do a light pass: capture the obvious fundamentals and constraints the change rests on, then move on. Skip the recursive "why?". You still produce Fundamentals — just fewer, without a deep tree under them.
+- **shallow** — derive the fundamentals and the constraints silently. Record them. Show them in one short list and continue. Ask no "why" questions.
+- **deep** — derive as far as you can. Show the draft fundamentals. Ask only about the gaps that pass the three conditions above. Expect a small number of questions, not a chain.
 
-In **solo** presence, you decompose against the ticket and the codebase rather than by questioning the explorer: record the fundamentals you can derive, and log anything that needs a human judgment as an **Open Question** (never resolve it yourself — see Solo Discovery).
+In **solo** presence, decompose against the ticket and the codebase. Record the fundamentals that you can derive. Log anything that needs a human judgment as an **Open Question** (never resolve it yourself — see Solo Discovery).
 
 ### The process
 
-1. **Start from the goal.** Take the design intent and ask: "Why does this need to exist? What problem does it solve at the most basic level?"
-2. **Decompose recursively.** For each answer, ask "Why?" or "What makes that true?" until you reach statements that are self-evident or externally verifiable. These are the fundamentals.
-3. **Watch for analogy leaks.** When the explorer says "like how X does it" or "the standard approach is" — pause. That's reasoning by analogy. Ask: "If no one had solved this before, what would we need to be true?"
-4. **Record fundamentals.** Each irreducible truth becomes an F# entry in the notes. Expect 3-7 for a typical session.
+1. **Start from the goal.** Derive why it must exist and which problem it solves at the most basic level.
+2. **Decompose recursively, on your own.** Continue until each statement is self-evident or externally verifiable. These are the fundamentals.
+3. **Watch for analogy leaks.** When the explorer says "like how X does it" or "the standard approach is", that is reasoning by analogy. At **deep** depth, name the leak and offer what must be true without the analogy. At **shallow** depth, record it as an assumption and continue.
+4. **Record fundamentals.** Each irreducible truth becomes an F# entry in the notes. Expect 3-7 at deep depth, and 1-3 at shallow depth.
 5. **Link to constraints.** Some fundamentals will overlap with constraints. That's fine — constraints are externally imposed, fundamentals are discovered. Note the connection.
 
 ### When to use Socrates protocols
@@ -179,9 +212,9 @@ If a decomposition gets deep or contentious — the explorer pushes back, the ch
 
 ### Transition to exploration
 
-Once fundamentals are established, share them: "Here's what I think is irreducibly true about this problem — [list]. Everything we design should trace back to these. Anything missing or wrong?"
+Once fundamentals are established, share them as a draft: "Here's what I think is irreducibly true about this problem — [list]. Anything missing or wrong?" If the explorer does not object, continue. Do not ask for a confirmation of each item.
 
-Then proceed to the core facilitation loop. During the session, periodically check: "Does this decision trace back to a fundamental? If not, why are we making it?"
+Then proceed to the core facilitation loop. During the session, check each decision against the fundamentals yourself. Raise it with the explorer only when a decision does not trace back to one.
 
 ## Solo Discovery (step zero)
 
@@ -211,9 +244,9 @@ Background expert agents (`../_shared/agent-orchestration.md`) are a natural fit
 
 Solo discovery does not trail off — it ends in a **forced checkpoint** formatted as a human pre-read. This is the existing checkpoint synthesis (see Periodic Synthesis), fired at the end of the solo phase, not a second summary system. It lives **inline in the notes file** as the latest Checkpoint (no separate artifact). Set the notes Status to `Solo pre-read — awaiting human`. Its job is to get the human acquainted fast and route them straight to the decisions they owe. Structure it:
 
-1. **Problem statement, in your own words** — one paragraph. This alone lets the human verify you understood the ticket.
+1. **Problem statement, in your own words** — one paragraph, then the candidate goals with your recommended one first (see Goal Refining). This alone lets the human verify you understood the ticket.
 2. **Proposed approach** — the shape of the solution, briefly.
-3. **Provisional depth recommendation** — `deep` or `shallow`, with a one-line justification (per Modes, Axis B).
+3. **Depth used** — `deep` or `shallow`, with a one-line reason (see Modes). This is a statement, not a question.
 4. **Decisions needed from you** — a **ranked list, most-blocking first**. Each item states: the decision to be made; why it's blocked (why you can't derive it from ticket + code); and **your recommended default and its reasoning** — so the human vetoes/approves a proposed answer rather than answering cold.
 
 Then **stop and wait** for the human. Do not proceed past this checkpoint unattended — solo mode is strictly run-alone-then-wait.
@@ -221,7 +254,7 @@ Then **stop and wait** for the human. Do not proceed past this checkpoint unatte
 ### Transition to facilitated
 
 When the human joins, presence flips to **facilitated**. They arrive as Explorer to a session already in progress with a populated notes file:
-1. Confirm (or correct) the depth recommendation from the executive summary.
+1. Ask the human to choose or adjust the goal from the candidate goals in the executive summary. Do not ask about depth. If the chosen goal changes the depth that you inferred, change it and say so in one line.
 2. Walk the ranked "Decisions needed" list, resolving Open Questions and validating/retiring Assumptions — this is where that resolution happens.
 3. Continue with the normal Core Loop from the populated file.
 
@@ -233,7 +266,7 @@ If continuing a previous session:
    - **If compacted:** Read the index file for Design Intent, Checkpoint, Scope, and file map. Read `fundamentals.md` for foundational truths. Read topic files on-demand based on what the explorer wants to discuss — don't load all topic files at once. When recording new items, write to the appropriate topic file and update the index.
    - **If not compacted:** Read the full notes file as before.
 3. Summarize: design intent, open questions, recent decisions, parking lot items, assumptions to verify
-4. **If the file is a solo pre-read** (Status `Solo pre-read — awaiting human`, or a terminal Checkpoint with a ranked "Decisions needed" list): the human's arrival *is* the solo→facilitated transition. Present the executive summary, then follow **Solo Discovery → Transition to facilitated** — confirm the depth recommendation and work the ranked list. A solo-populated file is resumable exactly like any other paused session.
+4. **If the file is a solo pre-read** (Status `Solo pre-read — awaiting human`, or a terminal Checkpoint with a ranked "Decisions needed" list): the human's arrival *is* the solo→facilitated transition. Present the executive summary, then follow **Solo Discovery → Transition to facilitated** — set the goal and work the ranked list. A solo-populated file is resumable exactly like any other paused session.
 5. **If the Status is `Complete`:** the session reopens. Set the Status to `In progress`. Find the deliverable files: next to the notes file, or at the paths in the `## Deliverables:` header line. For each file that exists, set its `## Status:` line to `Stale (rewrite at wrap-up)`. Change nothing else in them. Do not use the deliverables as input for the session. They hold nothing that the notes file does not hold.
 6. Ask the explorer where they want to pick up
 

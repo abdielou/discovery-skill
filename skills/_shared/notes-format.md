@@ -24,7 +24,7 @@
 
 ## Design Intent
 
-(Write after first ~10 minutes. 2-3 sentences capturing the explorer's north-star goal.)
+(Write at session start, when the explorer accepts a goal in Goal Refining. 1-3 sentences.)
 
 ## Checkpoint (latest)
 
@@ -118,7 +118,7 @@
 ## The Seven Buckets
 
 ### Fundamentals (F1, F2, ...)
-- Irreducible truths discovered through first-principles decomposition — not given externally (those are Constraints) but arrived at by asking "why?" until you can't go further
+- Irreducible truths discovered through first-principles decomposition — not given externally (those are Constraints) but derived by the facilitator, who decomposes the goal until no further "why?" has an answer. The explorer corrects the draft
 - Established during the decomposition phase early in the session, but can be added anytime
 - Every decision should trace back to at least one fundamental. If a decision can't, it's worth questioning
 - Unlike constraints (immutable inputs), fundamentals are discovered truths — they can be revised if the decomposition was wrong, but this should be rare and significant
@@ -183,9 +183,9 @@ Open Questions and unconfirmed Assumptions stay **visibly unresolved** until the
 
 A solo pass ends by writing its executive summary **inline as the latest Checkpoint** (not a separate file), and setting Status to `Solo pre-read — awaiting human`. It reuses the normal checkpoint-synthesis machinery, formatted as a human pre-read with this structure:
 
-1. **Problem statement, in the agent's own words** — one paragraph.
+1. **Problem statement, in the agent's own words** — one paragraph, then the candidate goals with the recommended one first.
 2. **Proposed approach** — the shape of the solution, briefly.
-3. **Provisional depth recommendation** — `deep` or `shallow`, with a one-line justification.
+3. **Depth used** — `deep` or `shallow`, with a one-line reason. The agent infers it. The human is not asked to confirm it.
 4. **Decisions needed from you** — a ranked list, most-blocking first. Each item: the decision; why it's blocked; and the agent's recommended default with reasoning.
 
 The "Decisions needed" list is normally backed by the append-only Open Questions (and unconfirmed Assumptions) recorded during the pass — the summary ranks and frames them for the human, it does not resolve them.

@@ -12,7 +12,7 @@ The discovery skill turns the AI into a **Facilitator** for structured thinking 
 
 ### Key features
 
-- **Two-axis modes** — *presence* (solo step-zero vs. facilitated) and *depth* (deep first-principles vs. shallow mapping) are set independently (see [Modes](#modes-presence--depth))
+- **Two-axis modes** — *presence* (solo step-zero vs. facilitated) is set at invocation, and *depth* (deep first-principles vs. shallow mapping) is inferred by the agent (see [Modes](#modes-presence--depth))
 - **First-principles decomposition** — breaks down problems to irreducible truths before exploring solutions
 - **Seven-bucket notes system** — Fundamentals, Decisions, Assumptions, Constraints, Open Questions, Parking Lot, Contradictions
 - **Background expert agents** — spawns domain experts (Schema, API, Security, UX, etc.) for async review without blocking conversation
@@ -30,11 +30,11 @@ Discovery runs along two **independent** axes — all four combinations are vali
 - **Presence — who is driving:**
   - **solo** — the agent runs discovery alone against a ticket and the codebase as its only sources of truth. This is *step zero* of a development workflow: it populates the notes, then stops at an **executive summary** and waits for the human. It never resolves Open Questions or unconfirmed Assumptions on its own.
   - **facilitated** *(default)* — the agent runs discovery with you, turn by turn. This is where Open Questions and Assumptions get resolved.
-- **Depth — how much rigor:**
-  - **deep** *(default)* — full first-principles recursive decomposition to irreducible truths.
-  - **shallow** — light mapping for well-understood domains or changes that follow an existing pattern; the recursive "why?" is skipped. Depth scales the decomposition, not the buckets — even a shallow pass returns named Assumptions and Open Questions.
+- **Depth — how much rigor** (the agent infers it from the goal and the code, and states it in one line; you can override it at any time):
+  - **deep** — full first-principles decomposition to irreducible truths.
+  - **shallow** — light mapping for well-understood domains or changes that follow an existing pattern. Depth scales the decomposition, not the buckets — even a shallow pass returns named Assumptions and Open Questions.
 
-A discovery typically **starts solo and transitions to facilitated** when you join: the agent hands you a pre-read (problem statement, proposed approach, a recommended depth, and a ranked list of decisions it needs from you — each with a recommended default), and you converge from the already-populated notes file. The agent proposes depth after its first read; you confirm it.
+A discovery typically **starts solo and transitions to facilitated** when you join: the agent hands you a pre-read (problem statement with candidate goals, proposed approach, the depth it used, and a ranked list of decisions it needs from you — each with a recommended default), and you converge from the already-populated notes file.
 
 ## Installation
 
@@ -123,8 +123,8 @@ Compact the notes for billing-api discovery
 
 ## How it works
 
-1. **Design intent** — establishes the north-star goal
-2. **Decomposition** — recursive "why?" until irreducible truths (Fundamentals) emerge
+1. **Goal refining** — you give some input, the agent offers 2-4 candidate goals, and you choose one. This comes first
+2. **Decomposition** — the agent infers the depth, derives the irreducible truths (Fundamentals) itself, and shows them as a draft for you to correct. It asks a "why" question only when it cannot derive the answer and the answer changes the design
 3. **Facilitated exploration** — diverge-then-converge questioning with real-time note-taking
 4. **Expert reviews** — background agents audit decisions without blocking
 5. **Checkpoint synthesis** — periodic narrative summaries catch drift and misunderstandings
