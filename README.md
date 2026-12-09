@@ -2,7 +2,7 @@
 
 [![skills.sh](https://skills.sh/b/abdielou/discovery-skill)](https://skills.sh/abdielou/discovery-skill)
 
-A structured facilitation skill that guides discovery sessions with first-principles decomposition, persistent notes, and background expert agents.
+A structured facilitation skill that guides discovery sessions with first-principles decomposition, persistent notes, and optional background reviews.
 
 Works with **Claude Code**, **OpenCode**, **Codex**, **Cursor**, and any other agent the [`skills` CLI](https://github.com/vercel-labs/skills) supports.
 
@@ -15,7 +15,8 @@ The discovery skill turns the AI into a **Facilitator** for structured thinking 
 - **Two-axis modes** — *presence* (solo step-zero vs. facilitated) is set at invocation, and *depth* (deep first-principles vs. shallow mapping) is inferred by the agent (see [Modes](#modes-presence--depth))
 - **First-principles decomposition** — breaks down problems to irreducible truths before exploring solutions
 - **Seven-bucket notes system** — Fundamentals, Decisions, Assumptions, Constraints, Open Questions, Parking Lot, Contradictions
-- **Background expert agents** — spawns domain experts (Schema, API, Security, UX, etc.) for async review without blocking conversation
+- **Background research and review**: the agent does small research inline. It starts a background agent only for large, independent work, and records each review in the notes
+- **Few questions**: the agent records what you say and tells you what it recorded. It asks only what it cannot derive from the goal, the notes, or the code
 - **Session continuity** — persistent notes file enables pause/resume across sessions
 - **Session deliverables**: a completed session offers an ADR and Gherkin acceptance criteria next to the notes, both derived from the recorded decisions
 - **Assumption hunting** — actively surfaces unstated assumptions and tracks their impact
@@ -95,9 +96,8 @@ The `solo` keyword (or `--solo` flag) starts a step-zero pass; without it, disco
 
 The skill activates automatically when you use phrases like:
 - "discovery session"
-- "let's explore"
 - "facilitated discussion"
-- "help me think through"
+- "help me think through this design"
 - "solo discovery" / "do a step-zero pass" (for the solo presence mode)
 - "compact notes" (for organizing existing discovery notes)
 
@@ -125,8 +125,8 @@ Compact the notes for billing-api discovery
 
 1. **Goal refining** — you give some input, the agent offers 2-4 candidate goals, and you choose one. This comes first
 2. **Decomposition** — the agent infers the depth, derives the irreducible truths (Fundamentals) itself, and shows them as a draft for you to correct. It asks a "why" question only when it cannot derive the answer and the answer changes the design
-3. **Facilitated exploration** — diverge-then-converge questioning with real-time note-taking
-4. **Expert reviews** — background agents audit decisions without blocking
+3. **Facilitated exploration**: the agent records each statement in the notes, tells you what it recorded, and moves the session forward with a maximum of two questions per turn
+4. **Research and review**: the agent reads the code itself, and uses a background agent only for large, independent work
 5. **Checkpoint synthesis** — periodic narrative summaries catch drift and misunderstandings
 6. **Wrap-up** — surfaces unresolved items and produces a complete handoff artifact
 7. **Deliverables**: at the close of a completed session, the facilitator offers an ADR and Given/When/Then acceptance criteria
@@ -141,13 +141,15 @@ A completed session can also write two derived files in the same directory. Both
 discovery-skill/
 ├── skills/
 │   ├── discovery/
-│   │   └── SKILL.md                 # Main skill definition
-│   ├── compact-notes/
-│   │   └── SKILL.md                 # Note compaction instructions
-│   └── _shared/
-│       ├── notes-format.md          # Notes file structure and bucket definitions
-│       ├── facilitation-playbook.md # Facilitation techniques
-│       └── agent-orchestration.md   # Background agent patterns
+│   │   ├── SKILL.md                 # Main skill definition
+│   │   └── references/              # Read on demand
+│   │       ├── notes-format.md      # Notes file structure and bucket rules
+│   │       ├── solo.md              # Solo (step-zero) presence
+│   │       ├── compacted-notes.md   # How to read and write compacted notes
+│   │       ├── deliverables.md      # ADR and acceptance criteria
+│   │       └── socrates.md          # Optional Socrates integration
+│   └── compact-notes/
+│       └── SKILL.md                 # Note compaction, self-contained
 ├── .claude-plugin/                   # Claude Code plugin metadata
 │   ├── plugin.json
 │   └── marketplace.json
@@ -159,7 +161,7 @@ One layout serves every agent. Claude Code discovers `skills/*/SKILL.md` automat
 
 ## Development
 
-**Add a skill:** create `skills/<name>/SKILL.md` with `name` and `description` frontmatter. Put shared reference files in `skills/_shared/` and link to them as `../_shared/<file>.md`. A directory without a `SKILL.md` is not published as a skill.
+**Add a skill:** create `skills/<name>/SKILL.md` with `name` and `description` frontmatter. Put its reference files in `skills/<name>/references/` and link to them as `references/<file>.md`. The `skills` CLI installs only the directory of each skill, so a skill cannot read a file outside its own directory.
 
 **Bump the version in both manifests.** The version lives in two files that must stay in sync:
 
